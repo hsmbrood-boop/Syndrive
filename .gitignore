@@ -1,0 +1,22 @@
+# Build output
+build/
+app/build/
+.gradle/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+
+# 기기/머신별 설정 (SDK 경로 등) — 커밋 금지
+local.properties
+
+# 디버깅용 임시 파일
+*.png
+*.tmp
+ui.xml
+.devicecode.tmp
+
+# 서명 키 (혹시 추가될 경우)
+*.jks
+*.keystore
