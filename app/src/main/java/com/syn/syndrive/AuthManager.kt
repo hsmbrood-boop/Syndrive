@@ -71,7 +71,14 @@ class AuthManager(private val prefs: Prefs) {
                 .add("device_code", dc.deviceCode)
                 .build()
             val req = Request.Builder().url("$BASE/token").post(body).build()
-            http.newCall(req).execute().use { resp ->
+            // 폴링 중 일시적 네트워크 오류(DNS 실패 등)는 로그인을 중단시키지 않고 다음 주기에 재시도한다.
+            val resp = try {
+                http.newCall(req).execute()
+            } catch (e: IOException) {
+                onWaiting("네트워크 재시도 중… (${e.message?.take(60)})")
+                continue
+            }
+            resp.use {
                 val text = resp.body?.string() ?: ""
                 val j = runCatching { JSONObject(text) }.getOrNull()
                 if (resp.isSuccessful && j != null) {
